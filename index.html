@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÉLITE | Premium Fitness Experience</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --dark: #0A0A0A;
+            --light: #F5F5F5;
+            --accent: #8B0000;
+            --text: #E0E0E0;
+            --transition: all 0.4s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text);
+            background-color: var(--dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: rgba(10, 10, 10, 0.95);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: var(--transition);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--gold);
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+        
+        .logo span {
+            color: var(--light);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin: 0 15px;
+        }
+        
+        nav ul li a {
+            color: var(--light);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--gold);
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover {
+            color: var(--gold);
+        }
+        
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+        
+        .nav-icons {
+            display: flex;
+        }
+        
+        .nav-icons a {
+            color: var(--light);
+            margin-left: 20px;
+            font-size: 18px;
+            transition: var(--transition);
+        }
+        
+        .nav-icons a:hover {
+            color: var(--gold);
+            transform: translateY(-3px);
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            color: var(--light);
+            padding: 0 40px;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 700px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+        
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            border-radius: 2px;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: var(--transition);
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: var(--gold);
+            color: var(--dark);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+        
+        .btn-primary:hover {
+            background: #c19d2e;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--light);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        /* Story Section */
+        .story {
+            padding: 120px 40px;
+            background-color: var(--dark);
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 70px;
+            position: relative;
+            color: var(--light);
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background: var(--gold);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .story-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .story-text {
+            flex: 1;
+        }
+        
+        .story-text h3 {
+            font-size: 2.3rem;
+            margin-bottom: 25px;
+            color: var(--light);
+        }
+        
+        .story-text p {
+            margin-bottom: 20px;
+            font-size: 17px;
+            font-weight: 300;
+        }
+        
+        .story-image {
+            flex: 1;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .story-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+        
+        .story-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Facilities Section */
+        .facilities {
+            padding: 120px 40px;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1519505907962-0a6cb0167c73?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') center center/cover;
+            position: relative;
+        }
+        
+        .facilities-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .facility-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 5px;
+            padding: 40px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+        
+        .facility-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .facility-icon {
+            font-size: 48px;
+            color: var(--gold);
+            margin-bottom: 25px;
+        }
+        
+        .facility-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--light);
+        }
+        
+        .facility-text {
+            margin-bottom: 25px;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+        
+        /* Membership Plans */
+        .membership {
+            padding: 120px 40px;
+            background-color: var(--dark);
+            position: relative;
+        }
+        
+        .plans-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .plan-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            position: relative;
+            text-align: center;
+        }
+        
+        .plan-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .plan-header {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .plan-name {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: var(--light);
+        }
+        
+        .plan-price {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 5px;
+        }
+        
+        .plan-duration {
+            font-size: 16px;
+            color: #aaa;
+        }
+        
+        .plan-features {
+            padding: 30px;
+        }
+        
+        .plan-features ul {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        
+        .plan-features ul li {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .plan-features ul li:last-child {
+            border-bottom: none;
+        }
+        
+        .plan-features .btn {
+            width: 100%;
+            text-align: center;
+            padding: 15px;
+            font-size: 14px;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 120px 40px;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') center center/cover;
+        }
+        
+        .testimonials-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 5px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .testimonial-card:before {
+            content: """;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 80px;
+            font-family: Georgia, serif;
+            color: rgba(212, 175, 55, 0.2);
+            line-height: 1;
+        }
+        
+        .testimonial-text {
+            margin-bottom: 25px;
+            font-style: italic;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+        
+        .author-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--light);
+        }
+        
+        .author-title {
+            font-size: 14px;
+            color: #aaa;
+        }
+        
+        /* CTA Section */
+        .cta {
+            padding: 120px 40px;
+            background: linear-gradient(135deg, var(--gold) 0%, #b8952a 100%);
+            text-align: center;
+            color: var(--dark);
+        }
+        
+        .cta-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .cta h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+            height: 60px;
+        }
+        
+        .cta-form input {
+            flex: 1;
+            padding: 0 20px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            border-radius: 2px 0 0 2px;
+        }
+        
+        .cta-form button {
+            background: var(--dark);
+            color: var(--light);
+            border: none;
+            padding: 0 30px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+            border-radius: 0 2px 2px 0;
+        }
+        
+        .cta-form button:hover {
+            background: #000;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--light);
+            padding: 80px 40px 40px;
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .footer-col h4 {
+            font-size: 20px;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h4:after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 2px;
+            background: var(--gold);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col ul li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-col ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-col ul li a:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+        
+        .footer-col p {
+            color: #ccc;
+            margin-bottom: 20px;
+            max-width: 300px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background: var(--gold);
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #888;
+            font-size: 14px;
+        }
+        
+        /* Mobile Navigation */
+        .mobile-toggle {
+            display: none;
+            color: var(--light);
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .story-content {
+                flex-direction: column;
+            }
+            
+            .story-image {
+                order: -1;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-toggle {
+                display: block;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 0 20px;
+            }
+            
+            .hero {
+                padding: 0 20px;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .section-title {
+                font-size: 2.3rem;
+            }
+            
+            .story, .facilities, .membership, .testimonials, .cta {
+                padding: 80px 20px;
+            }
+            
+            .cta-form {
+                flex-direction: column;
+                height: auto;
+                gap: 15px;
+            }
+            
+            .cta-form input, .cta-form button {
+                width: 100%;
+                border-radius: 2px;
+                height: 50px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .logo {
+                font-size: 22px;
+            }
+            
+            .nav-icons a {
+                margin-left: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">ÉL<span>ITE</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Membership</a></li>
+                    <li><a href="#">Facilities</a></li>
+                    <li><a href="#">Training</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="nav-icons">
+                <a href="#"><i class="fas fa-calendar"></i></a>
+                <a href="#"><i class="fas fa-user"></i></a>
+                <a href="#"><i class="fas fa-phone"></i></a>
+            </div>
+            <div class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Redefining The Fitness Experience</h1>
+            <p>ÉLITE is not a gym - it's a sanctuary where performance meets luxury. Our bespoke training programs and world-class facilities are designed for those who demand excellence.</p>
+            <div class="hero-btns">
+                <a href="#" class="btn btn-primary">Book Private Tour</a>
+                <a href="#" class="btn btn-secondary">Explore Membership</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="story">
+        <h2 class="section-title">Our Philosophy</h2>
+        <div class="story-content">
+            <div class="story-text">
+                <h3>Where Excellence is the Standard</h3>
+                <p>Founded in 2010 by Olympic athlete Marcus Reynolds, ÉLITE was born from a vision to create a fitness experience that transcends ordinary gyms. We believe that true transformation happens when cutting-edge science meets unparalleled luxury.</p>
+                <p>Our 25,000 sq ft facility features hand-selected equipment, climate-controlled training zones, and recovery amenities designed by world-renowned sports scientists. Every detail - from the Italian marble floors to the organic cotton towels - is meticulously curated.</p>
+                <p>At ÉLITE, we don't just change bodies - we transform lives. Our holistic approach integrates physical training, nutrition, and recovery to help you achieve what you never thought possible.</p>
+                <a href="#" class="btn btn-primary">Meet Our Founders</a>
+            </div>
+            <div class="story-image">
+                <img src="https://images.unsplash.com/photo-1549060279-7e168fce7090?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80" alt="Luxury Gym Interior">
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section class="facilities">
+        <h2 class="section-title">Unrivaled Facilities</h2>
+        <div class="facilities-container">
+            <div class="facility-card">
+                <div class="facility-icon">
+                    <i class="fas fa-dumbbell"></i>
+                </div>
+                <h3 class="facility-title">Performance Training</h3>
+                <p class="facility-text">Olympic lifting platforms, Woodway treadmills, and custom strength equipment in our climate-controlled training hall.</p>
+            </div>
+            
+            <div class="facility-card">
+                <div class="facility-icon">
+                    <i class="fas fa-spa"></i>
+                </div>
+                <h3 class="facility-title">Recovery Sanctuary</h3>
+                <p class="facility-text">Infrared saunas, cryotherapy chambers, hydrotherapy pools, and expert sports massage therapists.</p>
+            </div>
+            
+            <div class="facility-card">
+                <div class="facility-icon">
+                    <i class="fas fa-apple-alt"></i>
+                </div>
+                <h3 class="facility-title">Nutrition Bar</h3>
+                <p class="facility-text">Organic, chef-prepared meals and bespoke supplement protocols designed by our nutrition scientists.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Membership Plans -->
+    <section class="membership">
+        <h2 class="section-title">Exclusive Membership</h2>
+        <div class="plans-container">
+            <div class="plan-card">
+                <div class="plan-header">
+                    <h3 class="plan-name">ESSENTIAL</h3>
+                    <div class="plan-price">$299</div>
+                    <div class="plan-duration">PER MONTH</div>
+                </div>
+                <div class="plan-features">
+                    <ul>
+                        <li>24/7 Facility Access</li>
+                        <li>Locker with Laundry Service</li>
+                        <li>3 Group Classes Weekly</li>
+                        <li>Nutrition Consultation</li>
+                        <li>Complimentary Towel Service</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">Join Now</a>
+                </div>
+            </div>
+            
+            <div class="plan-card">
+                <div class="plan-header">
+                    <h3 class="plan-name">ELITE</h3>
+                    <div class="plan-price">$599</div>
+                    <div class="plan-duration">PER MONTH</div>
+                </div>
+                <div class="plan-features">
+                    <ul>
+                        <li>All Essential Benefits</li>
+                        <li>Unlimited Group Classes</li>
+                        <li>Biometric Assessment</li>
+                        <li>Monthly Personal Training</li>
+                        <li>Cryotherapy Sessions</li>
+                        <li>Priority Booking</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">Join Now</a>
+                </div>
+            </div>
+            
+            <div class="plan-card">
+                <div class="plan-header">
+                    <h3 class="plan-name">CONCIERGE</h3>
+                    <div class="plan-price">$1,299</div>
+                    <div class="plan-duration">PER MONTH</div>
+                </div>
+                <div class="plan-features">
+                    <ul>
+                        <li>All Elite Benefits</li>
+                        <li>Unlimited Personal Training</li>
+                        <li>Daily Nutrition Planning</li>
+                        <li>24/7 Coach Access</li>
+                        <li>Bi-Weekly Massage</li>
+                        <li>Private Changing Suite</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">Join Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <h2 class="section-title">Transformations</h2>
+        <div class="testimonials-container">
+            <div class="testimonial-card">
+                <p class="testimonial-text">"After joining ÉLITE, I not only lost 42 pounds but gained a new perspective on health. The personalized attention and luxurious environment made fitness something I look forward to rather than dread."</p>
+                <div class="testimonial-author">
+                    <div class="author-image">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Sarah Johnson">
+                    </div>
+                    <div>
+                        <div class="author-name">Sarah Johnson</div>
+                        <div class="author-title">Member for 2 years</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card">
+                <p class="testimonial-text">"As a CEO, I need to perform at my peak. ÉLITE's recovery facilities and expert trainers have taken my energy and performance to levels I didn't think possible at 52. Worth every penny."</p>
+                <div class="testimonial-author">
+                    <div class="author-image">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Michael Chen">
+                    </div>
+                    <div>
+                        <div class="author-name">Michael Chen</div>
+                        <div class="author-title">Member for 3 years</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card">
+                <p class="testimonial-text">"The concierge program transformed my life. My trainer understands my competitive cycling goals better than I do. In 6 months, I've set personal records I've chased for a decade."</p>
+                <div class="testimonial-author">
+                    <div class="author-image">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="David Rodriguez">
+                    </div>
+                    <div>
+                        <div class="author-name">David Rodriguez</div>
+                        <div class="author-title">Concierge Member</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="cta-container">
+            <h2>Begin Your Transformation</h2>
+            <p>Schedule your private tour today and experience the ÉLITE difference. Limited memberships available.</p>
+            <form class="cta-form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <button type="submit">Request Tour</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>ÉLITE FITNESS</h4>
+                <p>Where performance meets luxury. Transforming bodies and lives since 2010.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Hours</h4>
+                <ul>
+                    <li>Monday - Friday: 5AM - 11PM</li>
+                    <li>Saturday: 7AM - 9PM</li>
+                    <li>Sunday: 8AM - 8PM</li>
+                    <li>Concierge: 24/7 Access</li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li>888 Park Avenue, New York</li>
+                    <li>reservations@elitefitness.com</li>
+                    <li>+1 (212) 555-0999</li>
+                    <li>Emergency Line: +1 (212) 555-0888</li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">Personal Training</a></li>
+                    <li><a href="#">Nutrition Planning</a></li>
+                    <li><a href="#">Recovery Therapies</a></li>
+                    <li><a href="#">Corporate Wellness</a></li>
+                    <li><a href="#">Lifestyle Coaching</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2023 ÉLITE FITNESS. All rights reserved. Luxury redefined.
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation Toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const nav = document.querySelector('nav ul');
+        
+        mobileToggle.addEventListener('click', () => {
+            nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.padding = '10px 0';
+                header.style.backgroundColor = 'rgba(10, 10, 10, 0.98)';
+            } else {
+                header.style.padding = '20px 0';
+                header.style.backgroundColor = 'rgba(10, 10, 10, 0.95)';
+            }
+        });
+        
+        // Animation on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 1s ease forwards';
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.facility-card, .plan-card, .testimonial-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
